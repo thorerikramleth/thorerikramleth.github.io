@@ -63,7 +63,7 @@ body.product .site-header .about { text-decoration: none; }
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--gap);
-  padding: 0 var(--pad) 67px;
+  padding: 0 var(--pad);
   max-width: 1440px;
   margin: 0 auto;
 }
@@ -121,29 +121,31 @@ body.product .site-header .about { text-decoration: none; }
 }
 
 /* Product pages */
-.product-info { position: relative; }
+.product-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
 .product-info .spec {
-  position: absolute;
-  top: -2px;
-  left: 0;
-  margin: 0;
+  margin: -2px 0 0;
   text-transform: uppercase;
   white-space: pre-line;
 }
+/* Same distance between text and drawing on every product page */
 .product-info .drawing {
-  position: absolute;
   display: block;
   height: auto;
+  margin-top: 80px;
 }
 .product-photos {
   display: grid;
   gap: var(--gap);
 }
 .product-photos .photo {
-  aspect-ratio: 1 / 1;
   overflow: hidden;
   background: #cfcfcf;
 }
+.product-photos .photo.sq { aspect-ratio: 1 / 1; }
 .product-photos .photo img {
   display: block;
   width: 100%;
@@ -151,20 +153,80 @@ body.product .site-header .about { text-decoration: none; }
   object-fit: cover;
 }
 
-/* Stool drawing: 468 x 531 placed 79px / 114px into the left column (680 wide) */
-.drawing.stool { width: 68.82%; left: 11.62%; top: 114px; }
-/* Bookcase drawing: 462 x 428 placed 114px / 126px into the left column */
-.drawing.bookcase { width: 67.94%; left: 16.76%; top: 126px; }
+/* Drawing widths relative to the left column (680px at 1440px) */
+.drawing.stool    { width: 68.82%; }
+.drawing.pink     { width: 68.82%; }
+.drawing.bookcase { width: 67.94%; }
+.drawing.alu      { width: 91.30%; }
+.drawing.cherry   { width: 78.54%; }
+
+/* Footer: the inquiries button only */
+.site-footer {
+  display: flex;
+  justify-content: center;
+  padding: 77px var(--pad);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 168px;
+  height: 74px;
+  border-radius: 40px;
+  background: #5c5c5c;
+  color: #d9d9d9;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.btn:hover,
+.btn:focus-visible { background: #474747; }
+
+/* About page */
+body.about { background: #170f0a; color: #f2f2f2; }
+body.about .site-header { height: 508px; }
+body.about .site-header .name,
+body.about .site-header .about { color: #fff; text-decoration: none; }
+body.about .site-header .logo img { filter: invert(1); }
+.about-main { padding: 0 var(--pad) 17px; max-width: 1440px; margin: 0 auto; }
+.about-title { margin: 0; font: inherit; text-transform: uppercase; color: #fff; }
+.about-cols {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
+  margin-top: 42px;
+}
+.about-text p { margin: 0; max-width: 560px; }
+.about-text.col-b { margin-top: 123px; }
+.about-main .btn { margin-top: 157px; }
+.about-photo {
+  position: relative;
+  margin: 210px 0 0;
+}
+.about-photo > img:first-child { display: block; width: 100%; height: auto; }
+.about-photo .about-logo {
+  position: absolute;
+  left: 50%;
+  bottom: 37px;
+  width: 55.45px;
+  height: auto;
+  transform: translateX(-50%);
+  filter: invert(1);
+}
 
 @media (max-width: 900px) {
   .site-header { height: 220px; }
+  body.about .site-header { height: 220px; }
 }
 @media (max-width: 640px) {
   :root { --gap: 20px; }
   .site-header { height: 140px; }
+  body.about .site-header { height: 140px; }
   .grid { grid-template-columns: 1fr; }
-  .product-info { min-height: 380px; }
-  .product-info .spec { top: 0; }
-  .drawing.stool { top: 50px; }
-  .drawing.bookcase { top: 50px; }
+  .product-info .drawing { margin-top: 40px; }
+  .site-footer { padding: 58px var(--pad); }
+  .about-cols { grid-template-columns: 1fr; gap: 20px; margin-top: 30px; }
+  .about-text.col-b { margin-top: 0; }
+  .about-main .btn { margin-top: 40px; }
+  .about-photo { margin-top: 40px; }
 }
