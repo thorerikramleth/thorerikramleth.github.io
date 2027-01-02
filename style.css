@@ -48,7 +48,8 @@ a { color: inherit; }
 .site-header .about { text-decoration: underline; }
 body.product .site-header .about { text-decoration: none; }
 .site-header .logo {
-  position: absolute;
+  position: fixed;
+  z-index: 10;
   left: 50%;
   top: 25px;
   transform: translateX(-50%);
